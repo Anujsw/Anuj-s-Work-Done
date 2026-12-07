@@ -141,6 +141,39 @@ body {
 }
 .animate-grid-drift { animation: grid-drift 20s linear infinite; }
 
+/* Infinity logo stroke draw */
+@keyframes infinity-draw {
+  0% { stroke-dashoffset: 1000; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1000; }
+}
+.animate-infinity-draw {
+  stroke-dasharray: 1000;
+  animation: infinity-draw 6s ease-in-out infinite;
+}
+
+/* Infinity logo glow pulse */
+@keyframes infinity-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 40%, transparent)); }
+  50% { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 70%, transparent)); }
+}
+.animate-infinity-glow { animation: infinity-glow 3s ease-in-out infinite; }
+
+/* Floating orbit for decorative elements */
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+}
+.animate-orbit { animation: orbit 12s linear infinite; }
+
+/* Shimmer sweep for infinity accent */
+@keyframes infinity-shimmer {
+  0% { opacity: 0.3; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.3; transform: scale(0.95); }
+}
+.animate-infinity-shimmer { animation: infinity-shimmer 4s ease-in-out infinite; }
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-shimmer,
@@ -150,7 +183,11 @@ body {
   .animate-pulse-glow,
   .animate-fade-in-up,
   .animate-marquee,
-  .animate-grid-drift {
+  .animate-grid-drift,
+  .animate-infinity-draw,
+  .animate-infinity-glow,
+  .animate-orbit,
+  .animate-infinity-shimmer {
     animation: none !important;
   }
 }

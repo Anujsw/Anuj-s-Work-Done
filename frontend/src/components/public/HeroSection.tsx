@@ -116,23 +116,55 @@ export function HeroSection({
 
           {profileImage && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
               className="lg:col-span-5"
             >
               <div className="mx-auto max-w-sm">
-                <div className="overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-xl">
+                <div className="overflow-hidden rounded-3xl border-2 border-border bg-surface-elevated shadow-2xl overflow-hidden">
                   <img
                     src={profileImage}
                     alt={`${ownerName} — profile portrait`}
-                    className="aspect-[4/5] w-full object-cover"
+                    className="aspect-[4/5] w-full object-cover transition-all duration-700 hover:scale-[1.02]"
                     loading="eager"
                   />
                 </div>
               </div>
             </motion.div>
           )}
+          {/* Animated infinity logo element */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="absolute bottom-4 right-4 flex items-center justify-center"
+          >
+            <div className="relative">
+              <svg
+                className="h-16 w-24 animate-infinity-glow"
+                viewBox="0 0 100 50"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path
+                  className="animate-infinity-draw"
+                  d="M25 25c0-8 6-14 14-14s14 6 14 14-6 14-14 14-14-6-14-14 6-14 14-14 14 6 14 14-6 14-14 14-14-6-14-14z"
+                />
+                <path
+                  className="animate-infinity-draw"
+                  style={{ animationDelay: "0.5s" }}
+                  d="M50 25c0-8 6-14 14-14s14 6 14 14-6 14-14 14-14-6-14-14 6-14 14-14 14 6 14 14-6 14-14 14-14-6-14-14z"
+                />
+              </svg>
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-ink-subtle">
+                infinity
+              </span>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

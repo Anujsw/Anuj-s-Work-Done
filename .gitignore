@@ -31,3 +31,5 @@ Thumbs.db
 
 # Test data archives
 backend/tests/.tmp_test_data/
+frontend/screenshot_hero.png
+frontend/screenshot_mobile.png

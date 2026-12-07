@@ -143,13 +143,13 @@ body {
 
 /* Infinity logo stroke draw */
 @keyframes infinity-draw {
-  0% { stroke-dashoffset: 1000; }
+  0% { stroke-dashoffset: 71; }
   50% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -1000; }
+  100% { stroke-dashoffset: -71; }
 }
 .animate-infinity-draw {
-  stroke-dasharray: 1000;
-  animation: infinity-draw 6s ease-in-out infinite;
+  stroke-dasharray: 71;
+  animation: infinity-draw 4s ease-in-out infinite;
 }
 
 /* Infinity logo glow pulse */

@@ -142,22 +142,17 @@ export function HeroSection({
           >
             <div className="relative">
               <svg
-                className="h-16 w-24 animate-infinity-glow"
-                viewBox="0 0 100 50"
+                className="h-12 w-20 animate-infinity-glow"
+                viewBox="0 0 24 24"
                 fill="none"
                 stroke="var(--accent)"
-                strokeWidth="3"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
                 <path
                   className="animate-infinity-draw"
-                  d="M25 25c0-8 6-14 14-14s14 6 14 14-6 14-14 14-14-6-14-14 6-14 14-14 14 6 14 14-6 14-14 14-14-6-14-14z"
-                />
-                <path
-                  className="animate-infinity-draw"
-                  style={{ animationDelay: "0.5s" }}
-                  d="M50 25c0-8 6-14 14-14s14 6 14 14-6 14-14 14-14-6-14-14 6-14 14-14 14 6 14 14-6 14-14 14-14-6-14-14z"
+                  d="M12,12 C12,6 6,0 0,6 C0,12 6,18 12,12 C18,6 24,0 24,6 C24,12 18,18 12,12"
                 />
               </svg>
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-ink-subtle">

@@ -30,6 +30,8 @@ export function HeroSection({
       {/* Subtle architectural grid & editorial grain */}
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid opacity-[0.32] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
       <div className="pointer-events-none absolute inset-0 bg-grain" />
+      {/* Minute golden accent line */}
+      <div className="pointer-events-none absolute inset-0 golden-line animate-golden-line" />
 
       {/* Ambient animated gradient blobs */}
       <div className="pointer-events-none absolute -top-32 -left-24 h-[26rem] w-[26rem] rounded-full bg-accent/20 blur-3xl animate-float-slow" />

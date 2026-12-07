@@ -141,6 +141,28 @@ body {
 }
 .animate-grid-drift { animation: grid-drift 20s linear infinite; }
 
+/* Minute golden accent line */
+@keyframes golden-line-sweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 0.12; }
+  90% { opacity: 0.12; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+.animate-golden-line { animation: golden-line-sweep 18s linear infinite; }
+
+.golden-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+
 /* Infinity logo stroke draw */
 @keyframes infinity-draw {
   0% { stroke-dashoffset: 71; }

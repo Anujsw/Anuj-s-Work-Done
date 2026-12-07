@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Mail, MessageCircle, Phone, Sparkles } from "lucide-react";
 import type { WebsiteSettings } from "../../types";
 
 export function HeroSection({
@@ -15,6 +15,12 @@ export function HeroSection({
   const description =
     settings?.hero_description ||
     "A collection of websites, digital products, experiments, and technology solutions developed by Anuj Sanjay Wadnere.";
+  const ownerName = settings?.owner_name || "Anuj Sanjay Wadnere";
+  const email = settings?.email || "";
+  const phone = settings?.phone || "";
+  const digits = phone.replace(/\D/g, "");
+  const telHref = phone.replace(/\s+/g, "");
+  const profileImage = settings?.profile_image_url || "";
 
   return (
     <section
@@ -25,50 +31,110 @@ export function HeroSection({
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid opacity-[0.32] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
       <div className="pointer-events-none absolute inset-0 bg-grain" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl"
-        >
-          <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-muted shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-accent" />
-            <span className="font-mono tracking-wide uppercase">
-              {settings?.owner_name || "Anuj Sanjay Wadnere"} — Digital Work Hub
-            </span>
-          </div>
+      {/* Ambient animated gradient blobs */}
+      <div className="pointer-events-none absolute -top-32 -left-24 h-[26rem] w-[26rem] rounded-full bg-accent/20 blur-3xl animate-float-slow" />
+      <div className="pointer-events-none absolute top-10 right-[-6rem] h-[22rem] w-[22rem] rounded-full bg-purple-500/15 blur-3xl animate-float-slower" />
+      <div className="pointer-events-none absolute bottom-[-8rem] left-1/3 h-[18rem] w-[18rem] rounded-full bg-emerald-500/10 blur-3xl animate-float-slow" />
 
-          <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]">
-            {headline}
-          </h1>
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className={profileImage ? "lg:col-span-7" : "lg:col-span-12"}
+          >
+            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-muted shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-accent" />
+              <span className="font-mono tracking-wide uppercase">
+                {ownerName} — Digital Work Hub
+              </span>
+            </div>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-xl sm:leading-relaxed">
-            {description}
-          </p>
+            <h1 className="mt-7 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]">
+              {headline}
+            </h1>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
-              onClick={onExploreClick}
-              className="group inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-bg shadow-sm transition-all hover:opacity-90 active:scale-[0.98]"
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-xl sm:leading-relaxed">
+              {description}
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              <button
+                type="button"
+                onClick={onExploreClick}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-bg shadow-sm transition-all hover:opacity-90 active:scale-[0.98] animate-pulse-glow sm:w-auto"
+              >
+                <span>Explore My Work</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onConnectClick}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-5 py-3 text-sm font-medium text-ink transition-all hover:bg-surface active:scale-[0.98] sm:w-auto"
+              >
+                <span>Let's Connect</span>
+                <ArrowDownRight className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </button>
+            </div>
+
+            {(email || phone) && (
+              <div className="mt-6 flex flex-wrap gap-2.5 text-xs">
+                {email && (
+                  <a
+                    href={`mailto:${email}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 py-1.5 font-medium text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-accent" />
+                    Email
+                  </a>
+                )}
+                {phone && (
+                  <a
+                    href={`tel:${telHref}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 py-1.5 font-medium text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-accent" />
+                    Call
+                  </a>
+                )}
+                {phone && (
+                  <a
+                    href={`https://wa.me/${digits}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 py-1.5 font-medium text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-accent" />
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+            )}
+          </motion.div>
+
+          {profileImage && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+              className="lg:col-span-5"
             >
-              <span>Explore My Work</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onConnectClick}
-              className="group inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-5 py-3 text-sm font-medium text-ink transition-all hover:bg-surface active:scale-[0.98]"
-            >
-              <span>Let's Connect</span>
-              <ArrowDownRight className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </button>
-          </div>
-        </motion.div>
+              <div className="mx-auto max-w-sm">
+                <div className="overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-xl">
+                  <img
+                    src={profileImage}
+                    alt={`${ownerName} — profile portrait`}
+                    className="aspect-[4/5] w-full object-cover"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </div>
       </div>
     </section>
   );
 }
-

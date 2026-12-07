@@ -50,7 +50,7 @@ export function ProjectPreviewModal({
           className="relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-2xl"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-border px-6 py-4">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-6 sm:py-4">
             <div className="flex items-center gap-3">
               <StatusBadge status={project.status} />
               <span className="font-mono text-xs text-ink-subtle">
@@ -68,7 +68,7 @@ export function ProjectPreviewModal({
           </div>
 
           {/* Scrollable content */}
-          <div className="overflow-y-auto p-6">
+          <div className="overflow-y-auto p-4 sm:p-6">
             {gallery.length > 0 && (
               <div className="relative overflow-hidden rounded-xl border border-border bg-surface">
                 <img
@@ -132,7 +132,7 @@ export function ProjectPreviewModal({
           </div>
 
           {/* Footer actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-6 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3 sm:px-6 sm:py-4">
             <div className="flex flex-wrap items-center gap-2.5">
               {project.live_url && (
                 <a

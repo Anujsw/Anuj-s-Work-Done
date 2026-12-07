@@ -218,6 +218,8 @@ class WebsiteSettings(Base):
     )
     logo_url: Mapped[str] = mapped_column(String(512), default="", nullable=False)
     favicon_url: Mapped[str] = mapped_column(String(512), default="", nullable=False)
+    profile_image_url: Mapped[str] = mapped_column(String(512), default="", nullable=False)
+    about_image_url: Mapped[str] = mapped_column(String(512), default="", nullable=False)
 
     owner_name: Mapped[str] = mapped_column(String(120), default="Anuj Sanjay Wadnere", nullable=False)
     owner_title: Mapped[str] = mapped_column(
@@ -228,8 +230,8 @@ class WebsiteSettings(Base):
         default="Designing and shipping production websites, software products, AI/ML systems, and connected IoT solutions from concept to deployment.",
         nullable=False,
     )
-    email: Mapped[str] = mapped_column(String(255), default="contact@anujsanjaywadnere.dev", nullable=False)
-    phone: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    email: Mapped[str] = mapped_column(String(255), default="anujwadnere2005@gmail.com", nullable=False)
+    phone: Mapped[str] = mapped_column(String(64), default="+91 7499916937", nullable=False)
     linkedin_url: Mapped[str] = mapped_column(String(512), default="https://linkedin.com", nullable=False)
     github_url: Mapped[str] = mapped_column(String(512), default="https://github.com", nullable=False)
     location: Mapped[str] = mapped_column(String(120), default="India", nullable=False)

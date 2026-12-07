@@ -15,6 +15,13 @@ export function PublicFooter({ settings }: { settings?: WebsiteSettings | null }
               {brand}
             </span>
             <p className="mt-2 text-sm text-ink-muted">{tagline}</p>
+            {(settings?.email || settings?.phone) && (
+              <p className="mt-2 text-xs text-ink-subtle break-all">
+                {settings?.email && <span>{settings.email}</span>}
+                {settings?.email && settings?.phone && <span className="mx-2">·</span>}
+                {settings?.phone && <span>{settings.phone}</span>}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-ink-muted">

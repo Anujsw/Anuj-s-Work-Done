@@ -43,7 +43,7 @@ function useAdminSettingsForm() {
 
 export function WebsiteSettingsPage() {
   const { settings, setSettings, loading, saving, save } = useAdminSettingsForm();
-  const [pickerField, setPickerField] = useState<null | "logo_url" | "favicon_url" | "og_image_url">(null);
+  const [pickerField, setPickerField] = useState<null | "logo_url" | "favicon_url" | "og_image_url" | "profile_image_url" | "about_image_url">(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,6 +56,8 @@ export function WebsiteSettingsPage() {
       footer_tagline: settings.footer_tagline,
       logo_url: settings.logo_url,
       favicon_url: settings.favicon_url,
+      profile_image_url: settings.profile_image_url,
+      about_image_url: settings.about_image_url,
       seo_title: settings.seo_title,
       seo_description: settings.seo_description,
       og_image_url: settings.og_image_url,
@@ -124,6 +126,59 @@ export function WebsiteSettingsPage() {
                 onChange={(e) => setSettings({ ...settings, website_description: e.target.value })}
                 className="mt-1.5 w-full rounded-lg border border-border bg-bg p-3 text-sm text-ink focus:border-accent focus:outline-none"
               />
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-surface-elevated p-6 space-y-4">
+            <h2 className="font-display text-base font-semibold text-ink">Profile Photographs</h2>
+            <p className="text-xs text-ink-muted">
+              Upload, replace or remove the hero profile image and the About section image. Changes reflect on the public site after saving.
+            </p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {(
+                [
+                  ["profile_image_url", "Hero Profile Image", "Primary portrait shown in the hero section"],
+                  ["about_image_url", "About Image", "Secondary image shown in the About section"],
+                ] as const
+              ).map(([field, label, hint]) => (
+                <div key={field} className="rounded-xl border border-border bg-bg p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-medium text-ink">{label}</span>
+                      <p className="text-[11px] text-ink-subtle">{hint}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPickerField(field)}
+                        className="text-xs text-accent hover:underline"
+                      >
+                        {settings[field] ? "Replace" : "Select"}
+                      </button>
+                      {settings[field] && (
+                        <button
+                          type="button"
+                          onClick={() => setSettings({ ...settings, [field]: "" })}
+                          className="text-xs text-rose-500 hover:underline"
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  {settings[field] ? (
+                    <img
+                      src={settings[field]}
+                      alt={label}
+                      className="h-32 w-full rounded border border-border object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-32 items-center justify-center rounded border border-dashed border-border text-[11px] text-ink-subtle">
+                      No image selected — upload in Media Library
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
 

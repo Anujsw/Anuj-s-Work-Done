@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { WebsiteSettings } from "../../types";
 
 export function ContactSection({ settings }: { settings?: WebsiteSettings | null }) {
@@ -26,6 +26,15 @@ export function ContactSection({ settings }: { settings?: WebsiteSettings | null
           href: `tel:${settings.phone.replace(/\s+/g, "")}`,
           icon: Phone,
           external: false,
+        }
+      : null,
+    settings?.phone
+      ? {
+          label: "WhatsApp",
+          value: "Chat on WhatsApp",
+          href: `https://wa.me/${settings.phone.replace(/\D/g, "")}`,
+          icon: MessageCircle,
+          external: true,
         }
       : null,
     settings?.linkedin_url
@@ -92,7 +101,7 @@ export function ContactSection({ settings }: { settings?: WebsiteSettings | null
             )}
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-7">
             {items.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -105,7 +114,7 @@ export function ContactSection({ settings }: { settings?: WebsiteSettings | null
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
-                  className="group flex items-start justify-between rounded-xl border border-border bg-surface-elevated p-5 transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md"
+                  className="group flex items-start justify-between rounded-xl border border-border bg-surface-elevated p-4 transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md sm:p-5"
                 >
                   <div>
                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-subtle">

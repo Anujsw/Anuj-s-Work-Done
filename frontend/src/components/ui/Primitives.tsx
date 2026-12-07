@@ -60,7 +60,13 @@ export function StatusBadge({ status }: { status: ProjectStatus | string }) {
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-md bg-surface border border-border/50 ${className}`} />;
+  return (
+    <div
+      className={`relative overflow-hidden rounded-md bg-surface border border-border/50 ${className}`}
+    >
+      <div className="absolute inset-0 animate-shimmer" />
+    </div>
+  );
 }
 
 export function ConfirmDialog({

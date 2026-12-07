@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Lock, Menu, X } from "lucide-react";
@@ -7,7 +7,24 @@ import type { WebsiteSettings } from "../../types";
 
 export function PublicHeader({ settings }: { settings?: WebsiteSettings | null }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
+
+  useEffect(() => {
+    const update = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop || document.body.scrollTop;
+      const total = h.scrollHeight - h.clientHeight;
+      setScrollProgress(total > 0 ? Math.min(1, scrolled / total) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const navigate = useNavigate();
 
   const brandName = settings?.website_name || "ANUJ'S WORK";
@@ -39,6 +56,10 @@ export function PublicHeader({ settings }: { settings?: WebsiteSettings | null }
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-accent transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress * 100}%` }}
+        />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Left: Brand */}
           <Link
@@ -86,7 +107,7 @@ export function PublicHeader({ settings }: { settings?: WebsiteSettings | null }
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-ink hover:border-border-strong transition-colors"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-ink hover:border-border-strong transition-colors sm:h-9"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
@@ -113,7 +134,7 @@ export function PublicHeader({ settings }: { settings?: WebsiteSettings | null }
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 36 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col border-l border-border bg-bg p-6 shadow-2xl"
+              className="fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm flex-col border-l border-border bg-bg p-5 shadow-2xl sm:p-6"
               aria-label="Navigation drawer"
             >
               <div className="flex items-center justify-between border-b border-border pb-4">

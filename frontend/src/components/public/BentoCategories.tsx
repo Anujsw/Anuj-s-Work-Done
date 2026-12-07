@@ -58,7 +58,7 @@ export function BentoCategories({
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: idx * 0.04 }}
               onClick={() => onSelectCategory(active ? null : cat.slug)}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border p-6 text-left transition-all duration-200 hover:-translate-y-0.5 ${span} ${
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border p-5 text-left transition-all duration-200 hover:-translate-y-0.5 sm:p-6 ${span} ${
                 active
                   ? "border-accent bg-surface-elevated ring-1 ring-accent/40 shadow-md"
                   : "border-border bg-surface-elevated hover:border-border-strong hover:shadow-sm"

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ExternalLink, Eye, Github, Images, Star, ArrowRight } from "lucide-react";
+import { useRef } from "react";
 import { StatusBadge } from "../ui/Primitives";
 import type { Project } from "../../types";
 
@@ -16,14 +17,36 @@ export function ProjectCard({
   const coverSrc = project.cover_image_url || project.thumbnail_url || project.images?.[0]?.image_url || "";
   const screenshotCount = project.images?.length || 0;
 
+  const cardRef = useRef<HTMLElement | null>(null);
+
+  const handleMove = (e: React.MouseEvent) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    cardRef.current?.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    cardRef.current?.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
   return (
     <motion.article
+      ref={cardRef as any}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.36, delay: Math.min(index * 0.05, 0.25) }}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface-elevated transition-all duration-200 hover:-translate-y-1 hover:border-border-strong hover:shadow-lg"
+      onMouseMove={handleMove}
+      style={{ transformStyle: "preserve-3d" }}
+      className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-xl sm:hover:-translate-y-1.5"
     >
+      {/* Cursor spotlight glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%)",
+        }}
+      />
+
       {/* Cover Image with subtle zoom */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
         {coverSrc ? (
@@ -31,7 +54,7 @@ export function ProjectCard({
             src={coverSrc}
             alt={project.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center bg-architectural-grid p-6 text-center">
@@ -62,7 +85,7 @@ export function ProjectCard({
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="relative z-10 flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
             {project.category?.name || "Uncategorized"}
@@ -91,7 +114,7 @@ export function ProjectCard({
             {project.technologies.slice(0, 4).map((tech, idx) => (
               <span
                 key={`${tech.name}-${idx}`}
-                className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-border-strong"
               >
                 {tech.name}
               </span>
@@ -110,7 +133,7 @@ export function ProjectCard({
             <button
               type="button"
               onClick={() => onPreview(project)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-border-strong transition-all active:scale-95"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-ink hover:border-border-strong transition-all active:scale-95 sm:min-h-0 sm:py-1.5"
             >
               <Eye className="h-3.5 w-3.5" />
               Preview
@@ -118,7 +141,7 @@ export function ProjectCard({
 
             <Link
               to={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-border-strong transition-all active:scale-95"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-ink hover:border-border-strong transition-all active:scale-95 sm:min-h-0 sm:py-1.5"
             >
               <span>View Project</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -129,7 +152,7 @@ export function ProjectCard({
                 href={project.live_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-bg hover:opacity-90 transition-all active:scale-95"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-medium text-bg hover:opacity-90 transition-all active:scale-95 sm:min-h-0 sm:py-1.5"
               >
                 <span>Visit Live Website</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -142,7 +165,7 @@ export function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 title="GitHub Repository"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-muted hover:border-border-strong hover:text-ink transition-all active:scale-95"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-2 text-xs font-medium text-ink-muted hover:border-border-strong hover:text-ink transition-all active:scale-95 sm:min-h-0 sm:py-1.5"
               >
                 <Github className="h-3.5 w-3.5" />
                 <span className="sr-only sm:not-sr-only">GitHub</span>
@@ -154,4 +177,3 @@ export function ProjectCard({
     </motion.article>
   );
 }
-

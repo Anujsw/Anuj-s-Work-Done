@@ -138,7 +138,13 @@ def delete_media_asset(
         settings_row = db.get(WebsiteSettings, 1)
         in_settings = bool(
             settings_row
-            and asset.url in {settings_row.logo_url, settings_row.favicon_url, settings_row.og_image_url}
+            and asset.url in {
+                settings_row.logo_url,
+                settings_row.favicon_url,
+                settings_row.og_image_url,
+                settings_row.profile_image_url,
+                settings_row.about_image_url,
+            }
         )
         if in_projects or in_gallery or in_settings:
             raise HTTPException(

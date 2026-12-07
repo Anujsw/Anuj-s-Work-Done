@@ -343,6 +343,8 @@ class WebsiteSettingsOut(BaseModel):
     footer_tagline: str
     logo_url: str
     favicon_url: str
+    profile_image_url: str
+    about_image_url: str
     owner_name: str
     owner_title: str
     owner_bio: str
@@ -369,6 +371,8 @@ class WebsiteSettingsUpdate(BaseModel):
     footer_tagline: Optional[str] = Field(default=None, max_length=200)
     logo_url: Optional[str] = Field(default=None, max_length=512)
     favicon_url: Optional[str] = Field(default=None, max_length=512)
+    profile_image_url: Optional[str] = Field(default=None, max_length=512)
+    about_image_url: Optional[str] = Field(default=None, max_length=512)
     owner_name: Optional[str] = Field(default=None, min_length=1, max_length=120)
     owner_title: Optional[str] = Field(default=None, max_length=160)
     owner_bio: Optional[str] = Field(default=None, max_length=4000)
@@ -392,7 +396,7 @@ class WebsiteSettingsUpdate(BaseModel):
             return None
         return validate_safe_url(v, allow_relative=False)
 
-    @field_validator("logo_url", "favicon_url", "og_image_url")
+    @field_validator("logo_url", "favicon_url", "og_image_url", "profile_image_url", "about_image_url")
     @classmethod
     def check_asset_urls(cls, v: Optional[str]) -> Optional[str]:
         if v is None:

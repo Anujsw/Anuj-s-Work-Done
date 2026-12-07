@@ -135,7 +135,7 @@ export const api = {
     }),
   deleteProject: (id: number) =>
     request<{ message: string }>(`/api/admin/projects/${id}`, { method: "DELETE" }),
-  getTechSuggestions: () => request<string[]>("/api/admin/technologies/suggestions"),
+  getTechSuggestions: () => request<string[]>("/api/admin/projects/technologies/suggestions"),
 
   // Admin Media
   getMediaAssets: (params?: Record<string, string>) => {

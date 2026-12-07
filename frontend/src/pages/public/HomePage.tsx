@@ -12,6 +12,7 @@ import { StatsSection } from "../../components/public/StatsSection";
 import { CurrentlyWorkingOn } from "../../components/public/CurrentlyWorkingOn";
 import { ContactSection } from "../../components/public/ContactSection";
 import { PublicFooter } from "../../components/public/PublicFooter";
+import { BackToTop } from "../../components/public/BackToTop";
 import { Skeleton } from "../../components/ui/Primitives";
 
 export function HomePage() {
@@ -133,25 +134,25 @@ export function HomePage() {
                 </div>
 
                 {/* Filters & Search */}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="relative flex-1 sm:w-64 sm:flex-none">
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <div className="relative w-full sm:w-64 sm:flex-none">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
                     <input
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search projects or tech..."
-                      className="h-9 w-full rounded-lg border border-border bg-surface-elevated pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border bg-surface-elevated pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none sm:h-9"
                     />
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-2.5 h-9">
+                  <div className="inline-flex w-full items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-2.5 h-10 sm:w-auto sm:h-9">
                     <SlidersHorizontal className="h-3.5 w-3.5 text-ink-subtle" />
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
                       aria-label="Filter by status"
-                      className="bg-transparent text-xs font-medium text-ink focus:outline-none"
+                      className="w-full bg-transparent text-xs font-medium text-ink focus:outline-none sm:w-auto"
                     >
                       <option value="ALL">All Statuses</option>
                       <option value="LIVE">LIVE</option>
@@ -165,7 +166,7 @@ export function HomePage() {
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as "order" | "newest" | "name")}
                     aria-label="Sort projects"
-                    className="h-9 rounded-lg border border-border bg-surface-elevated px-3 text-xs font-medium text-ink focus:border-accent focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-border bg-surface-elevated px-3 text-xs font-medium text-ink focus:border-accent focus:outline-none sm:h-9 sm:w-auto"
                   >
                     <option value="order">Curated Order</option>
                     <option value="newest">Newest First</option>
@@ -231,7 +232,7 @@ export function HomePage() {
               )}
             </section>
 
-            <StatsSection stats={data.stats} />
+            <StatsSection stats={data.stats} settings={data.settings} />
             <CurrentlyWorkingOn projects={data.currently_working_on} />
             <ContactSection settings={data.settings} />
           </>
@@ -239,6 +240,8 @@ export function HomePage() {
       </main>
 
       <PublicFooter settings={data?.settings} />
+
+      <BackToTop />
 
       <ProjectPreviewModal
         project={previewProject}

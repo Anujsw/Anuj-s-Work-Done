@@ -67,7 +67,17 @@ def seed_defaults(db: Session) -> None:
     # Seed singleton website settings
     settings_row = db.get(WebsiteSettings, 1)
     if settings_row is None:
-        db.add(WebsiteSettings(id=1))
+        settings_row = WebsiteSettings(id=1)
+        db.add(settings_row)
+        db.flush()
+
+    # Keep the owner's canonical public contact details in sync when unset/placeholder
+    if not settings_row.email or settings_row.email == "contact@anujsanjaywadnere.dev":
+        settings_row.email = "anujwadnere2005@gmail.com"
+    if not settings_row.phone:
+        settings_row.phone = "+91 7499916937"
+    if not settings_row.owner_name:
+        settings_row.owner_name = "Anuj Sanjay Wadnere"
 
     # Bootstrap initial administrator strictly from environment variables if provided
     cfg = get_settings()

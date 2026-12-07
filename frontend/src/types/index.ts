@@ -141,6 +141,8 @@ export interface WebsiteSettings {
   footer_tagline: string;
   logo_url: string;
   favicon_url: string;
+  profile_image_url: string;
+  about_image_url: string;
   owner_name: string;
   owner_title: string;
   owner_bio: string;

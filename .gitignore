@@ -29,3 +29,5 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Test data archives
+backend/tests/.tmp_test_data/

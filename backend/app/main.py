@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -85,7 +85,7 @@ if frontend_dist.is_dir():
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
         if full_path.startswith("api/") or full_path.startswith("media/"):
-            return {"detail": "Not found"}
+            raise HTTPException(status_code=404, detail="Not found")
         candidate = (frontend_dist / full_path).resolve()
         if full_path and str(candidate).startswith(str(frontend_dist.resolve())) and candidate.is_file():
             return FileResponse(candidate)

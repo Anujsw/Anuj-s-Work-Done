@@ -11,13 +11,8 @@ import type {
   WorkStatistics,
 } from "../types";
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL ||
-  "https://anujs-work-api.onrender.com"
-).replace(/\/+$/, "");
-
 function buildApiUrl(path: string): string {
-  return `${API_BASE_URL}/${path.replace(/^\/+/, "")}`;
+  return `/${path.replace(/^\/+/, "")}`;
 }
 
 export class ApiError extends Error {

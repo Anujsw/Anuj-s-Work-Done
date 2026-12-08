@@ -4,6 +4,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://anujs-work-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://anujs-work-api.onrender.com/media/:path*"
     }
   ]
 }
